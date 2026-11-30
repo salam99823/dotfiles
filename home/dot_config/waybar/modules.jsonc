@@ -11,7 +11,7 @@
 {
   "mpd": {
     "format": " {title}",
-    "max-length": 15,
+    "max-length": 30,
     "format-disconnected": " Disconnected",
     "format-stopped": " Stopped",
     "tooltip-format": "MPD (connected)",
@@ -36,7 +36,7 @@
     "on-scroll-up": "playerctl position 10+",
     "on-scroll-down": "playerctl position 10-",
     "signal": 5,
-    "max-length": 15,
+    "max-length": 30,
   },
 
   "battery": {

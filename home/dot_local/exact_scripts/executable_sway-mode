@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-
-[[ -z "$SWAYSOCK" || ! -S "$SWAYSOCK" ]] && exit 0
-
-mode=$(swaymsg -t get_binding_state 2>/dev/null | jq -r '.name // "default"')
-
-if [[ "$mode" != "default" && -n "$mode" ]]; then
-  echo "$mode"
-fi

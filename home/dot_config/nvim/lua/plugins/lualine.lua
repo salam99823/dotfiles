@@ -18,17 +18,33 @@ return {
           section_separators = section_separators,
         }),
         sections = {
-          lualine_a = { "mode" },
-          lualine_b = { "branch" },
+          lualine_a = opts.sections.lualine_a,
+          lualine_b = opts.sections.lualine_b,
           lualine_c = {
             LazyVim.lualine.root_dir(),
           },
-          lualine_x = vim.list_slice(opts.sections.lualine_x, 1, 4),
+          lualine_x = vim.list_slice(opts.sections.lualine_x, 1, 5),
           lualine_y = opts.sections.lualine_y,
           lualine_z = {
             {
-              "datetime",
-              style = "%T",
+              function()
+                local ok, conform = pcall(require, "conform")
+                if not ok then
+                  return ""
+                end
+                local formatters = conform.list_formatters_for_buffer()
+                return #formatters > 0 and (" 󰉢 " .. table.concat(formatters, ",")) or ""
+              end,
+            },
+            {
+              "lsp_status",
+              icon = " ",
+              symbols = {
+                spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" },
+                done = "",
+                separator = " ",
+              },
+              ignore_lsp = { "copilot" },
             },
           },
         },
