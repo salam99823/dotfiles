@@ -4,42 +4,50 @@ Personal [dotfiles](https://github.com) managed with [`chezmoi`](https://chezmoi
 
 ---
 
+## 📚 Documentation Hub
+
+Detailed guides, keybinding references, and script manuals are organized by component:
+
+| Guide                                                          | Path                     | What's Inside                                                                                                          |
+| :------------------------------------------------------------- | :----------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| [**🌊 Sway Configuration**](home/dot_config/sway/README.md)    | `~/.config/sway`         | Modular config load order, user `systemd` services, `idle.yaml` timeouts, themes, and all 7 custom modes.              |
+| [** Zellij Configuration**](home/dot_config/zellij/README.md) | `~/.config/zellij`       | `unlock-first` keybinds, `zjstatus` / `zjforgot` / `zjroom` WASM plugins, custom layouts, and `zj` integration.        |
+| [**💤 Neovim Configuration**](home/dot_config/nvim/README.md)  | `~/.config/nvim`         | LazyVim v8 extras, `blink.cmp`, `conform.nvim` formatters, `dial.nvim` rules, transparent themes, and custom mappings. |
+| [**🛠️ Local Binaries & Scripts**](home/dot_local/README.md)    | `~/.local/{bin,scripts}` | Reference manual for CLI runners (`jv`, `pas`, `zj`, `renpy`) and ~30 Wayland/X11/Waybar automation scripts.           |
+| [**🔧 External & System Configs**](external/README.md)         | `external/` & `etc/`     | Manual setup steps for Arch package lists, SDDM theme & avatar, Pamac, and `zapret` / `byedpi` DPI bypass.             |
+
+---
+
 ## :blue_book: Stack & Components
 
-| Category                 | Wayland                                                                                                | X11                                                               | Shared / Terminal                                                               |
-| :----------------------- | :----------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------- | :------------------------------------------------------------------------------ |
-| **Window Manager**       | [**Sway**](https://swaywm.org) (modular modes & systemd units)                                         | [**bspwm**](https://github.com) + [**sxhkd**](https://github.com) | —                                                                               |
-| **Status Bar**           | [**Waybar**](https://github.com)                                                                       | [**Polybar**](https://github.com)                                 | —                                                                               |
-| **Notifications**        | [**Mako**](https://github.com)                                                                         | [**Dunst**](https://dunst-project.org)                            | —                                                                               |
-| **Compositor / Display** | Native + [**wluma**](https://github.com) + [**wob**](https://github.com) + [**kanshi**](https://sr.ht) | [**Picom**](https://github.com)                                   | —                                                                               |
-| **Wallpaper Daemon**     | [**awww**](https://github.com) (with auto-monochrome generator)                                        | `feh` / `Xresources`                                              | —                                                                               |
-| **Terminal**             | [**Foot**](https://codeberg.org) (client/server)                                                       | —                                                                 | [**Alacritty**](https://alacritty.org)                                          |
-| **Multiplexer**          | —                                                                                                      | —                                                                 | [**Zellij**](https://zellij.dev) (`zjstatus`) or [**Tmux**](https://github.com) |
-| **Shell**                | —                                                                                                      | —                                                                 | [**Zsh**](https://zsh.org) ([Oh My Zsh](https://ohmyz.sh)) and Bash             |
-| **Editor**               | —                                                                                                      | —                                                                 | [**Neovim**](https://neovim.io) ([LazyVim](https://lazyvim.org))                |
-| **File Manager**         | [**PCManFM**](https://archlinux.org)                                                                   | [**Thunar**](https://xfce.org)                                    | [**Yazi**](https://github.io)                                                   |
-| **App Launcher**         | —                                                                                                      | —                                                                 | [**Rofi**](https://github.com)                                                  |
-| **Audio / Music**        | —                                                                                                      | —                                                                 | [**MPD**](https://musicpd.org) + [**Cava**](https://github.com) + `pulsemixer`  |
+| Category                 | Wayland                                                                                                | X11                                                               | Shared / Terminal                                                                                            |
+| :----------------------- | :----------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| **Window Manager**       | [**Sway**](https://swaywm.org) ([docs](home/dot_config/sway/README.md))                                | [**bspwm**](https://github.com) + [**sxhkd**](https://github.com) | —                                                                                                            |
+| **Status Bar**           | [**Waybar**](https://github.com)                                                                       | [**Polybar**](https://github.com)                                 | —                                                                                                            |
+| **Notifications**        | [**Mako**](https://github.com)                                                                         | [**Dunst**](https://dunst-project.org)                            | —                                                                                                            |
+| **Compositor / Display** | Native + [**wluma**](https://github.com) + [**wob**](https://github.com) + [**kanshi**](https://sr.ht) | [**Picom**](https://github.com)                                   | —                                                                                                            |
+| **Wallpaper Daemon**     | [**awww**](https://github.com) (with auto-monochrome generator)                                        | `feh` / `Xresources`                                              | —                                                                                                            |
+| **Terminal**             | [**Foot**](https://codeberg.org) (client/server)                                                       | —                                                                 | [**Alacritty**](https://alacritty.org)                                                                       |
+| **Multiplexer**          | —                                                                                                      | —                                                                 | [**Zellij**](https://zellij.dev) ([docs](home/dot_config/zellij/README.md)) & [**Tmux**](https://github.com) |
+| **Shell**                | —                                                                                                      | —                                                                 | [**Zsh**](https://zsh.org) ([Oh My Zsh](https://ohmyz.sh)) & Bash                                            |
+| **Editor**               | —                                                                                                      | —                                                                 | [**Neovim**](https://neovim.io) ([docs](home/dot_config/nvim/README.md))                                     |
+| **File Manager**         | [**PCManFM**](https://archlinux.org)                                                                   | [**Thunar**](https://xfce.org)                                    | [**Yazi**](https://github.io)                                                                                |
+| **App Launcher**         | —                                                                                                      | —                                                                 | [**Rofi**](https://github.com)                                                                               |
+| **Audio / Music**        | —                                                                                                      | —                                                                 | [**MPD**](https://musicpd.org) + [**Cava**](https://github.com) + `pulsemixer`                               |
 
 ---
 
 ## :sparkles: Key Features
 
-- **Environment-Aware Deployment (`.chezmoi.toml.tmpl` & `.chezmoiignore.tmpl`)**:
+- **Environment-Aware Deployment (`home/.chezmoi.toml.tmpl` & `home/.chezmoiignore.tmpl`)**:
   - Prompts once on `chezmoi init` for `GUI` mode (`wayland`, `xorg`, or `none`), `colorscheme` (e.g., `dracula`, `tokyonight`), `editor`, font size, and powerline separators.
-  - Automatically ignores configs and scripts for tools not installed in `$PATH` via `lookPath` rules in `.chezmoidata/configurations.toml`.
-- **Declarative External Assets (`.chezmoiexternal.toml`)**:
+  - Automatically ignores configs and scripts for tools not installed in `$PATH` via `lookPath` rules in `home/.chezmoidata/configurations.toml`.
+- **Declarative External Assets (`home/.chezmoiexternal.toml`)**:
   - Automatically fetches and updates Oh My Zsh, `zsh-autosuggestions`, `F-Sy-H`, and Zellij WASM plugins (`zjstatus`, `zellij-forgot`, `room`, `zellij-workspace`, `zellij-newtab-plus`).
 - **Modular Sway Architecture**:
-  - Split into `config.d/`, `definitions.d/`, themes, user `systemd` services, and 7 dedicated modes (`default`, `mouse`, `recording`, `resize`, `scratchpad`, `screenshot`, `shutdown`).
-- **Custom XKB Layout**:
-  - Includes a custom Russian XKB layout (`custom_ru`)
-- **Scripts (`~/.local/scripts`)**
-  - Automation helpers for dynamic workspaces
-  - Screen recording
-  - `x0.at` screenshot uploads
-  - monochrome wallpaper generation
-  - Zellij session management.
+  - Split into `config.d/`, `definitions.d/`, themes, user `systemd` services, and 7 dedicated modes (`default`, `mouse`, `recording`, `resize`, `scratchpad`, `screenshot`, `shutdown`). See [Sway Docs](home/dot_config/sway/README.md).
+- **Custom XKB Layout & Scripts (`~/.local/scripts`)**:
+  - Includes a custom Russian XKB layout (`custom_ru`) and automation helpers for dynamic workspaces, screen recording, `x0.at` screenshot uploads, monochrome wallpaper generation, and Zellij session management. See [Local Scripts Docs](home/dot_local/README.md).
 
 ---
 
@@ -47,7 +55,7 @@ Personal [dotfiles](https://github.com) managed with [`chezmoi`](https://chezmoi
 
 ### 1. Install Dependencies (Arch Linux)
 
-Full package lists are provided in `external/packages-list` (Wayland/Sway) and `home/.chezmoidata/packages.yaml` (X11/bspwm):
+Full package lists are provided in [`external/packages-list`](external/packages-list) (Wayland/Sway) and [`home/.chezmoidata/packages.yaml`](home/.chezmoidata/packages.yaml) (X11/bspwm):
 
 ```bash
 # Wayland / Sway setup
@@ -58,7 +66,7 @@ paru -S --needed - < ~/.local/share/chezmoi/external/packages-list
 
 ```bash
 # Preview changes before applying
-chezmoi init <Your name>
+chezmoi init salam99823
 chezmoi diff
 
 # Apply dotfiles
@@ -67,18 +75,13 @@ chezmoi apply -v
 
 ### 3. System-Level Configs (Optional)
 
-Because `.chezmoiroot` is set to `home`, files in `etc/` and `external/` are not applied automatically:
-
-```bash
-sudo cp ~/.local/share/chezmoi/etc/sddm.conf /etc/sddm.conf
-sudo cp ~/.local/share/chezmoi/etc/pamac.conf /etc/pamac.conf
-```
+Because `.chezmoiroot` is set to `home`, files in `etc/` and `external/` are not applied automatically. See [`external/README.md`](external/README.md) for full setup instructions (`sddm`, `pamac`, `zapret`, `byedpi`).
 
 ---
 
 ## :ocean: Wayland (`Sway`) Hotkeys
 
-> Full definitions: `~/.config/sway/modes/`
+> Full definitions & mode details: [`home/dot_config/sway/README.md`](home/dot_config/sway/README.md)
 
 ### General & Applications
 
@@ -126,7 +129,7 @@ sudo cp ~/.local/share/chezmoi/etc/pamac.conf /etc/pamac.conf
 
 ## :desktop_computer: X11 (`bspwm` + `sxhkd`) Hotkeys
 
-> Full definitions: `~/.config/sxhkd/sxhkdrc`
+> Full definitions: [`home/dot_config/sxhkd/sxhkdrc`](home/dot_config/sxhkd/sxhkdrc)
 
 | Keybinding                              | Action                                              |
 | :-------------------------------------- | :-------------------------------------------------- |

@@ -1,15 +1,17 @@
 ---@module "lazy"
----@module "neo-tree"
+---@module "obsidian"
 
 ---@type LazySpec[]
 return {
-  "epwalsh/obsidian.nvim",
+  "obsidian-nvim/obsidian.nvim",
   lazy = true,
   ft = "markdown",
   dependencies = {
     "nvim-lua/plenary.nvim",
   },
+  ---@type obsidian.config
   opts = {
+    legacy_commands = false,
     workspaces = {
       {
         name = "personal",

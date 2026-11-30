@@ -1,89 +1,80 @@
-# :zzz: Neovim config
+# 💤 Neovim Configuration (`~/.config/nvim`)
 
-This configuration based on [`LazyVim`](https://github.com/LazyVim/LazyVim).
-And can be used without [`chezmoi`](https://www.chezmoi.io/)
-by making [**`options.lua.tmpl`**](lua/config/options.lua.tmpl) a simple `Lua` script.
+Custom [Neovim](https://neovim.io) configuration built on [**LazyVim**](https://lazyvim.org) (v8) and managed with [`chezmoi`](https://chezmoi.io).
 
-## :scroll: List of plugins
+> **Standalone Usage:** This setup can be used without `chezmoi` by renaming `lua/config/lazy.lua.tmpl` and `lua/config/options.lua.tmpl` to `.lua` and replacing the `{{ ... }}` placeholders with static strings (colorscheme and separator characters).
 
-**Total**: 78 plugins
+---
 
-- [LazyVim](https://github.com/LazyVim/LazyVim)
-- [SchemaStore.nvim](https://github.com/b0o/SchemaStore.nvim)
-- [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)
-- [catppuccin](https://github.com/catppuccin/nvim)
-- [chezmoi.nvim](https://github.com/xvzc/chezmoi.nvim)
-- [chezmoi.vim](https://github.com/alker0/chezmoi.vim)
-- [cmp-buffer](https://github.com/hrsh7th/cmp-buffer)
-- [cmp-git](https://github.com/hrsh7th/cmp-git)
-- [cmp-nerdfont](https://github.com/chrisgrieser/cmp-nerdfont)
-- [cmp-npm](https://github.com/David-Kunz/cmp-npm)
-- [cmp-nvim-lsp](https://github.com/hrsh7th/cmp-nvim-lsp)
-- [cmp-nvim-lua](https://github.com/hrsh7th/cmp-nvim-lua)
-- [cmp-path](https://github.com/hrsh7th/cmp-path)
-- [cmp-pypi](https://github.com/vrslev/cmp-pypi)
-- [conform.nvim](https://github.com/stevearc/conform.nvim)
-- [crates.nvim](https://github.com/Saecki/crates.nvim)
-- [dashboard-nvim](https://github.com/nvimdev/dashboard-nvim)
-- [dial.nvim](https://github.com/monaqa/dial.nvim)
-- [dressing.nvim](https://github.com/stevearc/dressing.nvim)
-- [flash.nvim](https://github.com/folke/flash.nvim)
-- [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)
-- [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
-- [grug-far.nvim](https://github.com/MagicDuck/grug-far.nvim)
-- [inc-rename.nvim](https://github.com/smjonas/inc-rename.nvim)
-- [incline.nvim](https://github.com/b0o/incline.nvim)
-- [indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim)
-- [lazy.nvim](https://github.com/folke/lazy.nvim)
-- [lazydev.nvim](https://github.com/folke/lazydev.nvim)
-- [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
-- [luvit-meta](https://github.com/Bilal2453/luvit-meta)
-- [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim)
-- [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim)
-- [mason-nvim-dap.nvim](https://github.com/jay-babu/mason-nvim-dap.nvim)
-- [mason.nvim](https://github.com/williamboman/mason.nvim)
-- [mini.ai](https://github.com/echasnovski/mini.ai)
-- [mini.comment](https://github.com/echasnovski/mini.comment)
-- [mini.hipatterns](https://github.com/echasnovski/mini.hipatterns)
-- [mini.icons](https://github.com/echasnovski/mini.icons)
-- [mini.pairs](https://github.com/echasnovski/mini.pairs)
-- [mini.surround](https://github.com/echasnovski/mini.surround)
-- [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim)
-- [neoconf.nvim](https://github.com/folke/neoconf.nvim)
-- [neotest](https://github.com/nvim-neotest/neotest)
-- [neotest-python](https://github.com/nvim-neotest/neotest-python)
-- [noice.nvim](https://github.com/folke/noice.nvim)
-- [nui.nvim](https://github.com/MunifTanjim/nui.nvim)
-- [nvim-cmp](https://github.com/hrsh7th/nvim-cmp)
-- [nvim-dap](https://github.com/mfussenegger/nvim-dap)
-- [nvim-dap-python](https://github.com/mfussenegger/nvim-dap-python)
-- [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui)
-- [nvim-dap-virtual-text](https://github.com/theHamsta/nvim-dap-virtual-text)
-- [nvim-lint](https://github.com/mfussenegger/nvim-lint)
-- [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)
-- [nvim-nio](https://github.com/nvim-neotest/nvim-nio)
-- [nvim-notify](https://github.com/rcarriga/nvim-notify)
-- [nvim-snippets](https://github.com/garymjr/nvim-snippets)
-- [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
-- [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects)
-- [nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag)
-- [nvim-ts-context-commentstring](https://github.com/JoosepAlviste/nvim-ts-context-commentstring)
-- [octo.nvim](https://github.com/pwntester/octo.nvim)
-- [one-small-step-for-vimkind](https://github.com/jbyuki/one-small-step-for-vimkind)
-- [outline.nvim](https://github.com/hedyhli/outline.nvim)
-- [persistence.nvim](https://github.com/folke/persistence.nvim)
-- [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)
-- [project.nvim](https://github.com/ahmedkhalf/project.nvim)
-- [refactoring.nvim](https://github.com/ThePrimeagen/refactoring.nvim)
-- [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)
-- [rustaceanvim](https://github.com/mrcjkb/rustaceanvim)
-- [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim)
-- [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
-- [todo-comments.nvim](https://github.com/folke/todo-comments.nvim)
-- [tokyonight.nvim](https://github.com/folke/tokyonight.nvim)
-- [trouble.nvim](https://github.com/folke/trouble.nvim)
-- [ts-comments.nvim](https://github.com/folke/ts-comments.nvim)
-- [venv-selector.nvim](https://github.com/linux-cultist/venv-selector.nvim)
-- [vim-wakatime](https://github.com/wakatime/vim-wakatime)
-- [which-key.nvim](https://github.com/folke/which-key.nvim)
-- [yanky.nvim](https://github.com/gbprod/yanky.nvim)
+## 🏗️ Directory Structure
+
+```text
+~/.config/nvim/
+├── init.lua                # Entrypoint bootstrapping lazy.nvim & LazyVim
+├── lazyvim.json            # Enabled LazyVim extras (v8)
+├── stylua.toml             # Lua formatter rules
+└── lua/
+    ├── config/
+    │   ├── autocmds.lua    # Rust single-quote auto-pair unmap for lifetimes
+    │   ├── keymaps.lua     # Custom mappings (e.g., jk -> <Esc>)
+    │   ├── lazy.lua        # Rendered from lazy.lua.tmpl (injects .colorscheme)
+    │   └── options.lua     # Rendered from options.lua.tmpl (injects .separators)
+    ├── plugins/            # Custom plugin specs & LazyVim overrides
+    │   ├── cmp.lua         # blink.cmp with signature help & friendly-snippets
+    │   ├── conform.lua     # Per-filetype formatters (ruff, prettierd, stylua, taplo)
+    │   ├── dial.lua        # Extended increment/decrement rules (Rust, Python, TOML, conf)
+    │   ├── dracula.lua     # Transparent Dracula theme overrides
+    │   ├── incline.lua     # Floating top-right winbar with diagnostics & git diff
+    │   ├── lspconfig.lua   # System jdtls & rust-analyzer delegation
+    │   ├── lualine.lua     # Global statusline with active formatters & LSP status
+    │   ├── mason*.lua      # Mason Nerd Font icons & ensured LSP servers
+    │   ├── neo-tree.lua    # Auto-close on file open & show hidden files
+    │   ├── obsidian.lua    # Markdown workspaces (~/vaults/personal & ~/vaults/work)
+    │   ├── tokyonight.lua  # Transparent Tokyo Night theme overrides
+    │   ├── treesitter.lua  # Extra parser guarantees (css)
+    │   └── wakatime.lua    # Coding activity tracking (vim-wakatime)
+    └── utils/
+        ├── init.lua        # Plugin inheritance & source helpers
+        ├── maper.lua       # Concise keymap wrappers (Nm, Im, Vm, Tm, Um)
+        └── types.lua       # LuaLS type annotations
+```
+
+---
+
+## 🧩 Enabled LazyVim Extras (`lazyvim.json`)
+
+- **Languages**: C/C++ (`clangd`), Git, Java (`jdtls`), JSON, Markdown, Python, Rust (`rustaceanvim`), SQL, Tailwind CSS, LaTeX (`tex`), TOML, YAML.
+- **Coding & Refactoring**: `luasnip`, `mini.comment`, `mini.surround`, `neogen`, `yanky`, `dial.nvim`, `inc-rename`, `refactoring.nvim`.
+- **Navigation & UI**: `snacks.picker`, `aerial`, `harpoon2`, `navic`, `alpha`, `smear-cursor`, `treesitter-context`, `mini.hipatterns`.
+- **Formatting, Linting & Testing**: `prettier`, `eslint`, `neoconf`, `neotest` (`test.core`).
+- **Tools & Integrations**: `chezmoi`, `dot`, `octo.nvim` (GitHub), `rest.nvim`, `vscode`.
+
+---
+
+## ✨ Customizations & Highlights
+
+### 🎨 UI & Statusline
+
+- **Transparent Colorschemes**: Both [`Mofiqul/dracula.nvim`](https://github.com) and [`folke/tokyonight.nvim`](https://github.com) are configured with transparent backgrounds for normal buffers, floats, Neo-tree, and sidebars. Active theme is controlled by `chezmoi` (`.colorscheme`).
+- **Floating Winbar ([`b0o/incline.nvim`](https://github.com))**: Displays file icon, modified indicator (`●`), buffer diagnostics, and `gitsigns` diff counts in the top-right corner using Lualine's active theme and `chezmoi` separators (`<leader>uN` to toggle).
+- **Enhanced Lualine**: Uses `globalstatus = true` and displays active `conform.nvim` formatters (`  `) alongside live LSP server status (``).
+- **Neo-tree**: Automatically closes when a file is opened and displays hidden dotfiles by default.
+
+### 🛠️ Language Tooling & Editing
+
+- **Completion (`saghen/blink.cmp`)**: Enabled with `friendly-snippets` and live function signature help (`signature.enabled = true`).
+- **Formatting (`stevearc/conform.nvim`)**:
+  - **Python**: `ruff_fix`, `ruff_format`, `ruff_organize_imports`
+  - **Web / Markup**: `prettierd` / `prettier` (`js`, `ts`, `json`, `css`, `markdown`, `yaml`), `biome` (`json`), `markdownlint`
+  - **Systems / Config**: `rustfmt` (`rust`), `taplo` (`toml`), `stylua` (`lua`)
+- **LSP & Mason**: Ensures `cssls`, `lua_ls`, `pylsp`, `biome`, `taplo`, and `hydra_lsp` via Mason, while delegating `rust_analyzer` to `rustaceanvim` and using the system-installed `jdtls` binary for Java.
+- **Smart Increment/Decrement (`monaqa/dial.nvim`)**: Custom cycling rules for Rust (`let` ↔ `let mut`, `&` ↔ `&mut`, `fn` ↔ `pub fn`, `struct` ↔ `pub struct`, `&&` ↔ `||`), Python (`and` ↔ `or`, docstrings), SemVer in TOML, and `yes` ↔ `no` in `.conf` files.
+- **Obsidian (`obsidian-nvim/obsidian.nvim`)**: Lazy-loaded on Markdown files with `personal` (`~/vaults/personal`) and `work` (`~/vaults/work`) vaults.
+
+---
+
+## ⌨️ Custom Keymaps & Autocmds
+
+- **`jk` (Insert mode)**: Exit Insert mode to Normal mode (`<Esc>`).
+- **`<leader>uN` (Normal mode)**: Toggle floating `incline.nvim` winbar.
+- **Rust Lifetime Fix (`autocmds.lua`)**: Automatically unmaps single-quote (`'`) auto-pairing from `mini.pairs` in Rust buffers so lifetime annotations (`'a`, `'static`) don't insert stray closing quotes.
