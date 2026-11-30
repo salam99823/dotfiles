@@ -1,17 +1,29 @@
-set $mode_screenshot "󰄄 Screenshot + 󰘶 for  "
+set $mode_screenshot "󰄄 Screenshot"
 
 mode --pango_markup $mode_screenshot {
-    # output = currently active output
-    $bindsym o mode "default", exec $screenshot_screen
-    $bindsym Shift+o mode "default", exec $screenshot_screen_upload
+    # Instant copy to clipboard
+    $bindsym o mode default, exec $cap_output
+    $bindsym p mode default, exec $cap_selection
+    $bindsym w mode default, exec $cap_window
+    $bindsym a mode default, exec $cap_active
 
-    # pick the region to screenshot
-    $bindsym p mode "default", exec $screenshot_selection
-    $bindsym Shift+p mode "default", exec $screenshot_selection_upload
+    # Open in Swappy editor (+Ctrl)
+    $bindsym Ctrl+o mode default, exec $edit_output
+    $bindsym Ctrl+p mode default, exec $edit_selection
+    $bindsym Ctrl+w mode default, exec $edit_window
 
-    # Return to default mode.
-    $bindsym Return mode "default"
-    $bindsym Escape mode "default"
+    # Upload to x0.at and copy link (+Shift)
+    $bindsym Shift+o mode default, exec $upload_output
+    $bindsym Shift+p mode default, exec $upload_selection
+    $bindsym Shift+w mode default, exec $upload_window
+
+    # Delayed region capture
+    $bindsym t mode default, exec $delayed_selection
+
+    # Return to default mode
+    $bindsym Return mode default
+    $bindsym Escape mode default
+    $bindsym Print mode default
 }
 
 ## Launch // Screenshot Mode ##

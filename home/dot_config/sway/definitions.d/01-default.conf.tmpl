@@ -78,15 +78,28 @@ set {
 
 # Screenshot commands
   $grimshot grimshot
-  $pipe_output $grimshot save output -
-  $pipe_selection $grimshot save area -
-  $notify_paste [[ $(wl-paste -l) == "image/png" ]] && notify-send "Screenshot copied to clipboard"
   $swappy swappy -f -
-  $upload_pipe curl -s -F "file=@-;filename=.png" https://x0.at/ | tee >(wl-copy) >(xargs notify-send)
+  $notify_copy notify-send -i camera-photo "Screenshot" "Copied to clipboard"
 
-  $screenshot_screen $pipe_output | $swappy && $notify_paste
-  $screenshot_screen_upload $pipe_output | $upload_pipe
+  # Upload to x0.at using POSIX sh-compatible syntax with success/error notifications
+  $upload_pipe sh -c 'url=$(curl -fsS -F "file=@-;filename=screenshot.png" https://x0.at) && printf "%s" "$url" | wl-copy && notify-send -i cloud-upload "Uploaded to x0.at" "$url" || notify-send -u critical "Upload failed" "Could not upload screenshot"'
 
-  $screenshot_selection $pipe_selection | $swappy && $notify_paste
-  $screenshot_selection_upload $pipe_selection | $upload_pipe
+  # Instant capture to clipboard
+  $cap_output $grimshot copy output && $notify_copy
+  $cap_selection $grimshot copy area && $notify_copy
+  $cap_window $grimshot copy window && $notify_copy
+  $cap_active $grimshot copy active && $notify_copy
+
+  # Capture and open in Swappy editor
+  $edit_output $grimshot save output - | $swappy
+  $edit_selection $grimshot save area - | $swappy
+  $edit_window $grimshot save window - | $swappy
+
+  # Capture and upload to x0.at
+  $upload_output $grimshot save output - | $upload_pipe
+  $upload_selection $grimshot save area - | $upload_pipe
+  $upload_window $grimshot save window - | $upload_pipe
+
+  # Delayed capture (3s) for context menus and tooltips
+  $delayed_selection sleep 3 && $grimshot save area - | $swappy
 }
