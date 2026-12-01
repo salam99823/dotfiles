@@ -89,7 +89,7 @@
     "format": "{}",
     "exec": "echo '{\"class\": \"recording\",\"text\":\"\",\"tooltip\":\"press $mod+Esc to stop recording\"}'",
     "exec-if": "pgrep wf-recorder",
-    "on-click": "~/.local/scripts/waybar-signal recorder",
+    "on-click": "~/.local/scripts/recorder",
     "signal": 8,
   },
 
@@ -138,13 +138,13 @@
   },
 
   "custom/clipboard": {
-    "format": "󰨸",
+    "format": "󰅇",
     "interval": "once",
     "return-type": "json",
     "on-click": "swaymsg -q exec '$clipboard'; ~/.local/scripts/waybar-signal clipboard",
     "on-click-right": "swaymsg -q exec '$clipboard-del'; ~/.local/scripts/waybar-signal clipboard",
     "on-click-middle": "rm -f ~/.cache/cliphist/db; ~/.local/scripts/waybar-signal clipboard",
-    "exec": "printf '{\"tooltip\":\"%s\"}' $(cliphist list | wc -l)' item(s) in the clipboard\r(Mid click to clear)'",
+    "exec": "printf '{\"tooltip\":\"%s item(s) in the clipboard\"}' \"$(cliphist list | wc -l)\"",
     "exec-if": "[ -x \"$(command -v cliphist)\" ] && [ $(cliphist list | wc -l) -gt 0 ]",
     "signal": 9,
   },
@@ -181,6 +181,20 @@
     "on-click": "~/.local/scripts/sunset toggle",
     "exec-if": "~/.local/scripts/sunset check",
     "signal": 6,
+  },
+
+  "custom/idle_inhibitor": {
+    "interval": 60,
+    "return-type": "json",
+    "format": "{icon}",
+    "format-icons": {
+      "on": "󰒳",
+      "off": "󰒲",
+    },
+    "exec": "inhibit-idle",
+    "on-click": "inhibit-idle off; inhibit-idle interactive",
+    "on-click-middle": "inhibit-idle off",
+    "signal": 15,
   },
 
   "custom/adaptive-light": {

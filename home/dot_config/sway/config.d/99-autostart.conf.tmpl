@@ -29,7 +29,6 @@ exec {
 
     $swappy_notify
     $cliphist_store
-    $cliphist_watch
 }
 
 # commands that "reload" something
@@ -42,7 +41,6 @@ exec_always {
     $nm_applet
     $watch_playerctl
     $calendar_daemon
-    $auto_xdg_keyboard
 
     {{ if lookPath "awww" -}}
     $closeswaybg

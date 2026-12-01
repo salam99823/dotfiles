@@ -45,14 +45,15 @@ def main():
     locale = config["locale"]
 
     headers = {
-        "Accept-Language": f"{locale.replace("_", "-")},{locale.split("_")[0]};q=0.5",
+        "Accept-Language": f"{locale.replace('_', '-')},{locale.split('_')[0]};q=0.5",
     }
-    print(headers)
-    return requests.get(
+    response = requests.get(
         URL.format(**config),
         timeout=10,
         headers=headers,
     )
+    response.raise_for_status()
+    return response.text
 
 
 if __name__ == "__main__":
