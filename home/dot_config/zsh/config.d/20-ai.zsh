@@ -3,14 +3,14 @@
 : "${AI_START_CMD:=venv\Scripts\python.exe main.py}"
 : "${AI_PROC_MATCH:=%main.py%}"
 
-ai() {
+function ai() {
   local action="${1:-status}"
   local host="${2:-$AI_SSH_HOST}"
 
   case "$action" in
     on|start)
       ssh -T -o ClearAllForwardings=yes "$host" \
-        "Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine='cmd /c $AI_START_CMD > tabby.out.log 2> tabby.err.log'; CurrentDirectory='$AI_REMOTE_DIR'}" >/dev/null
+        "Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine='cmd /c set PYTHONUTF8=1&& $AI_START_CMD > tabby.out.log 2> tabby.err.log'; CurrentDirectory='$AI_REMOTE_DIR'}" >/dev/null
       pgrep -f "ssh -f -N -T $host" >/dev/null || ssh -f -N -T "$host"
       echo "Remote AI server started & SSH tunnel active ($host)"
       ;;
