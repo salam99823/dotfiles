@@ -22,33 +22,25 @@ return {
       },
     },
     opts = function()
-      local endpoint = "http://127.0.0.1:8080"
       return {
-        provider = "llamacpp",
-        mode = "legacy",
         selection = {
           hint_display = "none",
         },
         behaviour = {
-          auto_suggestions = true,
+          auto_suggestions = false,
           auto_set_keymaps = false,
         },
+        provider = "tabbyapi",
         providers = {
-          llamacpp = {
+          tabbyapi = {
             __inherited_from = "openai",
-            endpoint = endpoint,
-            model = "qwen2.5-coder-3b-instruct-q4_k_m",
-            api_key_name = "cmd:echo no-key",
+            api_key_name = "TABBY_API_KEY",
+            endpoint = "http://localhost:5000/v1",
+            model = "Qwen3-8B-exl3",
+            use_response_api = false,
+            timeout = 30000,
             extra_request_body = {
-              max_tokens = 4096,
-            },
-          },
-          ["llamacpp-reasoning"] = {
-            __inherited_from = "openai",
-            endpoint = endpoint,
-            model = "deepseek-r1-distill-qwen-1.5b-q8_0",
-            api_key_name = "cmd:echo no-key",
-            extra_request_body = {
+              temperature = 0.2,
               max_tokens = 4096,
             },
           },
