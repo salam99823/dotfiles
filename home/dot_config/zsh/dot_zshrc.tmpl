@@ -7,6 +7,7 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export HISTFILE="$ZDOTDIR/history"
 export ZSH="$ZDOTDIR/ohmyzsh"
 export ZSH_THEME="nicoulaj"
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 plugins=(
   chezmoi
 {{- if lookPath "bun" }}
