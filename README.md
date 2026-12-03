@@ -10,7 +10,7 @@ Detailed guides, keybinding references, and script manuals are organized by comp
 
 | Guide                                                          | Path                     | What's Inside                                                                                                          |
 | :------------------------------------------------------------- | :----------------------- | :--------------------------------------------------------------------------------------------------------------------- |
-| [**🌊 Sway Configuration**](home/dot_config/sway/README.md)    | `~/.config/sway`         | Modular config load order, user `systemd` services, `idle.yaml` timeouts, themes, and all 7 custom modes.              |
+| [**🌊 Sway Configuration**](home/dot_config/sway/README.md)    | `~/.config/sway`         | Modular config load order, user `systemd` services, `swayidle` timeouts, themes, and all 7 custom modes.               |
 | [** Zellij Configuration**](home/dot_config/zellij/README.md) | `~/.config/zellij`       | `unlock-first` keybinds, `zjstatus` / `zjforgot` / `zjroom` WASM plugins, custom layouts, and `zj` integration.        |
 | [**💤 Neovim Configuration**](home/dot_config/nvim/README.md)  | `~/.config/nvim`         | LazyVim v8 extras, `blink.cmp`, `conform.nvim` formatters, `dial.nvim` rules, transparent themes, and custom mappings. |
 | [**🛠️ Local Binaries & Scripts**](home/dot_local/README.md)    | `~/.local/{bin,scripts}` | Reference manual for CLI runners (`jv`, `pas`, `zj`, `renpy`) and ~30 Wayland/X11/Waybar automation scripts.           |
@@ -45,9 +45,9 @@ Detailed guides, keybinding references, and script manuals are organized by comp
 - **Declarative External Assets (`home/.chezmoiexternal.toml`)**:
   - Automatically fetches and updates Oh My Zsh, `zsh-autosuggestions`, `F-Sy-H`, and Zellij WASM plugins (`zjstatus`, `zellij-forgot`, `room`, `zellij-workspace`, `zellij-newtab-plus`).
 - **Modular Sway Architecture**:
-  - Split into `config.d/`, `definitions.d/`, themes, user `systemd` services, and 7 dedicated modes (`default`, `mouse`, `recording`, `resize`, `scratchpad`, `screenshot`, `shutdown`). See [Sway Docs](home/dot_config/sway/README.md).
+  - Split into `config.d/`, `definitions.d/`, themes, user `systemd` services, native `swayidle` config, and 7 dedicated modes (`default`, `mouse`, `recording`, `resize`, `scratchpad`, `screenshot`, `shutdown`). See [Sway Docs](home/dot_config/sway/README.md).
 - **Custom XKB Layout & Scripts (`~/.local/scripts`)**:
-  - Includes a custom Russian XKB layout (`custom_ru`) and automation helpers for dynamic workspaces, screen recording, `x0.at` screenshot uploads, monochrome wallpaper generation, and Zellij session management. See [Local Scripts Docs](home/dot_local/README.md).
+  - Includes a custom Russian XKB layout (`custom_ru`) and automation helpers for dynamic workspaces, blurred lockscreens (`grim` + `swaylock`), screen recording, `x0.at` screenshot uploads, monochrome wallpaper generation, and Zellij session management. See [Local Scripts Docs](home/dot_local/README.md).
 
 ---
 
@@ -120,10 +120,10 @@ Because `.chezmoiroot` is set to `home`, files in `etc/` and `external/` are not
 | Trigger             | Mode           | Controls                                                                                                                                                                   |
 | :------------------ | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Print`             | **Screenshot** | `o`/`p`/`w`/`a`: Copy output/area/window/active to clipboard<br>`+Ctrl`: Open in `Swappy` editor<br>`+Shift`: Upload to `x0.at` & copy URL<br>`t`: 3s delayed area capture |
-| `Super + Shift + r` | **Recording**  | `r`: Record screen (`wf-recorder`)<br>`Shift + r`: Record with audio<br>`Super + Esc` (global): Stop recording                                                             |
-| `Super + r`         | **Resize**     | `h/j/k/l` (`+Shift` for 50px): Resize container<br>`-` / `+`: Adjust inner gaps                                                                                            |
-| `Super + Shift + m` | **Mouse**      | `h/j/k/l` (`+Shift` for fast): Move cursor<br>`s` / `d` / `f`: Left / Middle / Right click<br>`r` / `v`: Scroll up / down                                                  |
-| `Super + Shift + e` | **Power**      | `e`: Logout • `u`: Suspend • `s`: Shutdown • `r`: Reboot                                                                                                                   |
+| `Super + Shift + r` | **Recording**  | `r` / `o`: Record region / focused output (`wf-recorder`)<br>`+Shift`: Record with audio<br>`Super + Esc` (global): Stop recording                                         |
+| `Super + r`         | **Resize**     | `h/j/k/l` (`+Shift` for 50px): Resize container<br>`-` / `+` / `=`: Decrease / increase / reset (`1px`) inner gaps                                                         |
+| `Super + Shift + m` | **Mouse**      | `h/j/k/l` (`+Shift` fast, `+Ctrl` fine 5px): Move cursor<br>`s` / `d` / `f`: Left / Middle / Right click<br>`r` / `v`: Scroll up / down                                    |
+| `Super + Shift + e` | **Power**      | `l`: Lock screen • `e`: Logout • `u`: Suspend • `s`: Shutdown • `r`: Reboot                                                                                                |
 
 ---
 
@@ -151,10 +151,19 @@ Because `.chezmoiroot` is set to `home`, files in `etc/` and `external/` are not
 
 ## :framed_picture: Gallery
 
-![gallery 1](demo/1.png)
-![gallery 2](demo/2.png)
-![gallery 3](demo/3.png)
-![gallery 4](demo/4.png)
+### Wayland (`Sway` + `Zellij` + `Neovim`)
+
+![Sway Neovim & Avante](demo/sway-1.png)
+![Sway Zellij Keybindings](demo/sway-2.png)
+![Sway Lazygit Workflow](demo/sway-3.png)
+![Sway Zellij Session Preview](demo/sway-4.png)
+
+### X11 (`bspwm` + `Polybar`)
+
+![X11 Desktop 1](demo/1.png)
+![X11 Desktop 2](demo/2.png)
+![X11 Desktop 3](demo/3.png)
+![X11 Desktop 4](demo/4.png)
 
 ---
 

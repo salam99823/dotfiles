@@ -20,6 +20,7 @@ Custom [Neovim](https://neovim.io) configuration built on [**LazyVim**](https://
     │   ├── lazy.lua        # Rendered from lazy.lua.tmpl (injects .colorscheme)
     │   └── options.lua     # Rendered from options.lua.tmpl (injects .separators)
     ├── plugins/            # Custom plugin specs & LazyVim overrides
+    │   ├── avante.lua      # TabbyAPI (Qwen3-8B-exl3) provider & render-markdown integration
     │   ├── cmp.lua         # blink.cmp with signature help & friendly-snippets
     │   ├── conform.lua     # Per-filetype formatters (ruff, prettierd, stylua, taplo)
     │   ├── dial.lua        # Extended increment/decrement rules (Rust, Python, TOML, conf)
@@ -77,4 +78,6 @@ Custom [Neovim](https://neovim.io) configuration built on [**LazyVim**](https://
 
 - **`jk` (Insert mode)**: Exit Insert mode to Normal mode (`<Esc>`).
 - **`<leader>uN` (Normal mode)**: Toggle floating `incline.nvim` winbar.
-- **Rust Lifetime Fix (`autocmds.lua`)**: Automatically unmaps single-quote (`'`) auto-pairing from `mini.pairs` in Rust buffers so lifetime annotations (`'a`, `'static`) don't insert stray closing quotes.
+- **Rust Lifetime Fix (`autocmds.lua`)**: Unmaps single-quote (`'`) auto-pairing from `mini.pairs` in Rust buffers so lifetime annotations (`'a`, `'static`) don't insert stray closing quotes.
+- **Zellij Scrollback Optimization (`autocmds.lua`)**: Disables animations, swap/undo files, spellcheck, and Treesitter on temporary `/tmp/zellij-*` scrollback buffers.
+- **Avante Thought Auto-Folding (`autocmds.lua`)**: Automatically collapses `## 🤔 Thought content:` reasoning blocks in `Avante` / `markdown.Avante` buffers via a custom `foldexpr` while keeping the main response expanded.
