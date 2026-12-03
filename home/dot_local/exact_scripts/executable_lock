@@ -1,0 +1,29 @@
+#!/usr/bin/env sh
+
+# Colors (Dracula / fallback defaults)
+SELECTION_COLOR="${1:-#44475a}"
+TEXT_COLOR="${2:-#f8f8f2}"
+RING_COLOR="${3:-#50fa7b}"
+RING_CLEAR_COLOR="${4:-#f1fa8c}"
+RING_VER_COLOR="${5:-#bd93f9}"
+
+TMP_DIR=$(mktemp -d /tmp/swaylock-XXXXXX)
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+IMG_ARGS=""
+for output in $(swaymsg -t get_outputs | jq -r '.[] | select(.active) | .name'); do
+  img="$TMP_DIR/$output.png"
+  grim -o "$output" - | magick - -blur 0x4.0 "$img"
+  IMG_ARGS="$IMG_ARGS -i $output:$img"
+done
+
+# shellcheck disable=SC2086
+swaylock \
+  --show-failed-attempts \
+  --color "$SELECTION_COLOR" \
+  --inside-color "$SELECTION_COLOR" \
+  --inside-clear-color "$TEXT_COLOR" \
+  --ring-color "$RING_COLOR" \
+  --ring-clear-color "$RING_CLEAR_COLOR" \
+  --ring-ver-color "$RING_VER_COLOR" \
+  $IMG_ARGS

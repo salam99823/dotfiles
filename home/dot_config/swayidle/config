@@ -1,0 +1,5 @@
+timeout 240 'brightnessctl -s && brightnessctl set 10' resume 'brightnessctl -r'
+timeout 300 'swaymsg "exec \$locking"'
+timeout 600 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"'
+timeout 900 'acpi -b | grep -q Discharging && systemctl suspend'
+before-sleep 'playerctl pause'
