@@ -59,7 +59,7 @@ local function is_avante_buf(buf)
     return false
   end
   local ft = vim.bo[buf].filetype
-  return ft == "markdown.Avante" or ft == "Avante"
+  return ft == "markdown.Avante"
 end
 
 local function enforce_avante_folds(buf)
@@ -70,7 +70,6 @@ local function enforce_avante_folds(buf)
     vim.wo[win].foldenable = true
     vim.wo[win].foldmethod = "expr"
     vim.wo[win].foldexpr = "v:lua.avante_thought_foldexpr(v:lnum)"
-    vim.wo[win].foldlevel = 0
   end
   vim.api.nvim_buf_call(buf, function()
     vim.cmd("silent! normal! zx")
