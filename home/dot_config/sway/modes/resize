@@ -1,15 +1,10 @@
-set $mode_resize "󰉸 Resize"
+set $mode_resize "󰉸 Resize: [hjkl/arrows] size (+Shift: fast) | [+/-] gaps"
 
 mode --pango_markup $mode_resize {
-    # left will shrink the containers width
-    # right will grow the containers width
-    # up will shrink the containers height
-    # down will grow the containers height
     $bindsym $left resize shrink width 10px
     $bindsym $down resize grow height 10px
     $bindsym $up resize shrink height 10px
     $bindsym $right resize grow width 10px
-
     $bindsym $left_alt resize shrink width 10px
     $bindsym $down_alt resize grow height 10px
     $bindsym $up_alt resize shrink height 10px
@@ -19,21 +14,20 @@ mode --pango_markup $mode_resize {
     $bindsym Shift+$down resize grow height 50px
     $bindsym Shift+$up resize shrink height 50px
     $bindsym Shift+$right resize grow width 50px
-
     $bindsym Shift+$left_alt resize shrink width 50px
     $bindsym Shift+$down_alt resize grow height 50px
     $bindsym Shift+$up_alt resize shrink height 50px
     $bindsym Shift+$right_alt resize grow width 50px
 
-    ## Resize // Window Gaps // + - ##
     $bindsym minus gaps inner current minus 1px
     $bindsym plus gaps inner current plus 1px
+    $bindsym equal gaps inner current set 1px
 
-    # Return to default mode
     $bindsym Return mode "default"
     $bindsym Escape mode "default"
+    $bindsym $mod+r mode "default"
 }
-## Launch // Resize Mode ##
+
 $bindsym $mod+r mode $mode_resize
 gaps inner 1px
 gaps outer 1px

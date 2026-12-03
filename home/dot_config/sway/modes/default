@@ -1,167 +1,104 @@
-# bindings
-#
-# Basics:
-#
-## Launch // Terminal ##
+# Basics
 $bindsym $mod+a exec $term
 $bindsym $mod+f exec firefox
-
-## Action // Kill focused window ##
 $bindsym $mod+Shift+q kill
-
-## Launch // Open launcher ##
 $bindsym $mod+d exec $menu
-
-## Launch // Open clipboard ##
 $bindsym $mod+Shift+p exec $clipboard
 
-# Drag floating windows by holding down $mod and left mouse button.
-# Resize them with right mouse button + $mod.
-# Despite the name, also works for non-floating windows.
-# Change normal to inverse to use left mouse button for resizing and right
-# mouse button for dragging.
 floating_modifier $mod normal
 
-## Action // Reload Sway Configuration ##
+# Reload & UI
 $bindsym $mod+Shift+c reload
-
-## Action // Toggle Waybar ##
 $bindsym $mod+Shift+b exec pkill -x -SIGUSR1 waybar
 $bindsym $alt_mod+Shift+b exec $reload_waybar
-
-## Action // Change Wallpaper ##
 $bindsym $mod+w exec $apply_wallpaper next
 $bindsym $mod+Shift+w exec $apply_wallpaper prev
 
-# --locked flags allow the buttons to be used whilst the screen is locked.
+# Media, Audio & Brightness
 $bindsym --locked XF86AudioRaiseVolume exec $volume_up
 $bindsym $mod+equal exec $volume_up
-
 $bindsym --locked XF86AudioLowerVolume exec $volume_down
 $bindsym $mod+minus exec $volume_down
-
 $bindsym --locked XF86AudioMute exec $volume_mute
 $bindsym $mod+plus exec $volume_mute
-
 $bindsym XF86AudioMicMute exec $mic_mute
 
 $bindsym --locked XF86MonBrightnessUp exec $brightness_up
 $bindsym $mod+0 exec $brightness_up
-
 $bindsym --locked XF86MonBrightnessDown exec $brightness_down
 $bindsym $mod+9 exec $brightness_down
 
 $bindsym --locked XF86AudioPlay exec playerctl play-pause
-
 $bindsym XF86AudioNext exec playerctl next
-
 $bindsym XF86AudioPrev exec playerctl previous
-
 $bindsym XF86Search exec $menu
-
-$bindsym XF86PowerOff exec $shutdown
-
+$bindsym XF86PowerOff mode $mode_shutdown
 $bindsym XF86TouchpadToggle input type:touchpad events toggle enabled disabled
 
-# Moving around:
-#
-# Move your focus around
-## Navigation // Move focus // $mod + ↑ ↓ ← → ##
+# Focus (Arrows + Vim)
 $bindsym $mod+$left focus left
 $bindsym $mod+$down focus down
 $bindsym $mod+$up focus up
 $bindsym $mod+$right focus right
-
 $bindsym $mod+$left_alt focus left
 $bindsym $mod+$down_alt focus down
 $bindsym $mod+$up_alt focus up
 $bindsym $mod+$right_alt focus right
 
-## Navigation // Move focused window // $mod + Shift + ↑ ↓ ← → ##
+# Move Window (Arrows + Vim)
 $bindsym $mod+Shift+$left move left
 $bindsym $mod+Shift+$down move down
 $bindsym $mod+Shift+$up move up
 $bindsym $mod+Shift+$right move right
-
 $bindsym $mod+Shift+$left_alt move left
 $bindsym $mod+Shift+$down_alt move down
 $bindsym $mod+Shift+$up_alt move up
 $bindsym $mod+Shift+$right_alt move right
 
-## Navigation // Move focused workspace // $mod + Alt + ↑ ↓ ← → ##
+# Move Workspace Across Outputs (Arrows + Vim)
 $bindsym $mod+Alt+$right move workspace to output right
 $bindsym $mod+Alt+$left move workspace to output left
 $bindsym $mod+Alt+$down move workspace to output down
 $bindsym $mod+Alt+$up move workspace to output up
-
 $bindsym $mod+Alt+$right_alt move workspace to output right
 $bindsym $mod+Alt+$left_alt move workspace to output left
 $bindsym $mod+Alt+$down_alt move workspace to output down
 $bindsym $mod+Alt+$up_alt move workspace to output up
 
-## Navigation // Switch to the last recently used workspace ##
 $bindsym $mod+Tab workspace back_and_forth
 
-#
-# Workspaces:
-#
-## Navigation // Switch workspace // $mod + [number] ##
+# Workspaces
 $bindsym $mod+1 workspace $ws1
 $bindsym $mod+2 workspace $ws2
 $bindsym $mod+3 workspace $ws3
 $bindsym $mod+4 workspace $ws4
 $bindsym $mod+5 workspace $ws5
 
-set $focus_ws [ "$focus_after_move" == 'true' ] && swaymsg workspace
+set $focus_ws sh -c '[ "$focus_after_move" = "true" ] && swaymsg workspace "$@"' _
 
-## Action // Move focused window to workspace // $mod + Shift + [number] ##
 $bindsym $mod+Shift+1 move container to workspace $ws1, exec $focus_ws $ws1
 $bindsym $mod+Shift+2 move container to workspace $ws2, exec $focus_ws $ws2
 $bindsym $mod+Shift+3 move container to workspace $ws3, exec $focus_ws $ws3
 $bindsym $mod+Shift+4 move container to workspace $ws4, exec $focus_ws $ws4
 $bindsym $mod+Shift+5 move container to workspace $ws5, exec $focus_ws $ws5
 
-## Launch // Open launcher in a new workspace ##
-$bindsym $mod+Shift+d exec $script_path/first-empty-workspace.py --switch, exec $menu
-
-## Navigation // Switch to a new workspace ##
+$bindsym $mod+Shift+d exec sh -c '$script_path/first-empty-workspace.py --switch && $menu'
 $bindsym $mod+n exec $script_path/first-empty-workspace.py --switch
-
-## Action // Move focused window to a new workspace ##
 $bindsym $mod+Shift+n exec $script_path/first-empty-workspace.py --move
 
-#
-# Layout stuff:
-#
-## Setting // Split windows horizontally ##
+# Layout
 $bindsym $mod+b splith
-## Setting // Split windows vertically ##
 $bindsym $mod+v splitv
-
-## Action // Switch to window stacking ##
 $bindsym $mod+s layout stacking
-## Action // Switch to window tabbing ##
 $bindsym $mod+t layout tabbed
-## Action // Switch to window tiling ##
 $bindsym $mod+e layout toggle split
-
-## Action // Toggle fullscreen ##
 $bindsym $mod+Shift+f fullscreen
-
-## Action // Toggle floating ##
 $bindsym $mod+Shift+space floating toggle
-
-## Navigation // Toggle focus between tiling and floating ##
 $bindsym $mod+space focus mode_toggle
-
-## Navigation // Swap focus to the parent window ##
 $bindsym $mod+p focus parent
-
-## Launch // Inhibit Idle ##
 $bindsym $mod+Shift+i exec inhibit-idle interactive
 
 default_border pixel 1
 hide_edge_borders smart
 
-# allow to kill focused floating shell windows using Esc
 $bindsym --release Escape [app_id="floating_shell" con_id=__focused__] kill

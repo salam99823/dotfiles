@@ -1,24 +1,16 @@
-set $mode_shutdown " Power (e/u/s/r)"
-
-set $purge_cliphist [ $purge_cliphist_logout == 'true' ] && rm -f $HOME/.cache/cliphist/db || exit 0
+set $mode_shutdown " Power: [e]xit | s[u]spend | [s]hutdown | [r]eboot | [l]ock"
+set $purge_cliphist sh -c '[ "$purge_cliphist_logout" = "true" ] && rm -f "$HOME/.cache/cliphist/db" || true'
 
 mode --pango_markup $mode_shutdown {
-    # logout
-    $bindsym e exec $purge_cliphist; exec swaymsg exit
-
-    # suspend
+    $bindsym l mode "default", exec $locking
+    $bindsym e mode "default", exec $purge_cliphist && swaymsg exit
     $bindsym u mode "default", exec systemctl suspend
+    $bindsym s mode "default", exec $purge_cliphist && systemctl poweroff
+    $bindsym r mode "default", exec $purge_cliphist && systemctl reboot
 
-    # shutdown
-    $bindsym s exec $purge_cliphist; exec systemctl poweroff
-
-    # reboot
-    $bindsym r exec $purge_cliphist; exec systemctl reboot
-
-    # Return to default mode.
     $bindsym Return mode "default"
     $bindsym Escape mode "default"
+    $bindsym $mod+Shift+e mode "default"
 }
 
-## Launch // Exit Menu ##
 $bindsym $mod+Shift+e mode $mode_shutdown

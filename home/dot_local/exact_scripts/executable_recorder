@@ -1,44 +1,64 @@
 #!/usr/bin/env sh
-set -x
-
-pgrep wf-recorder
-status=$?
-
-countdown() {
-  notify "Recording in 3 seconds" -t 1000
-  sleep 1
-  notify "Recording in 2 seconds" -t 1000
-  sleep 1
-  notify "Recording in 1 seconds" -t 1000
-  sleep 1
-}
 
 notify() {
   line=$1
   shift
-  notify-send "Recording" "${line}" -i /usr/share/icons/Papirus-Dark/32x32/devices/camera-video.svg "$*"
+  notify-send "Recording" "${line}" -i /usr/share/icons/Papirus-Dark/32x32/devices/camera-video.svg "$@"
 }
 
-if [ $status != 0 ]; then
-  target_path=$(xdg-user-dir VIDEOS)
-  timestamp=$(date +'recording_%Y%m%d-%H%M%S')
+countdown() {
+  for i in 3 2 1; do
+    notify "Recording in ${i}s" -t 900
+    sleep 1
+  done
+}
 
-  notify "Select a region to record" -t 1000
-  area=$(swaymsg -t get_tree | jq -r '.. | select(.pid? and .visible?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | slurp)
-
-  countdown
-  (sleep 0.5 && ~/.local/scripts/waybar-signal recorder) &
-
-  if [ "$1" = "-a" ]; then
-    file="$target_path/$timestamp.mp4"
-    wf-recorder --audio -g "$area" --file="$file"
-  else
-    file="$target_path/$timestamp.webm"
-    wf-recorder -g "$area" -c libvpx --codec-param="qmin=0" --codec-param="qmax=25" --codec-param="crf=4" --codec-param="b:v=1M" --file="$file"
+stop_recording() {
+  if pgrep -x wf-recorder >/dev/null; then
+    pkill -x --signal SIGINT wf-recorder
+    ~/.local/scripts/waybar-signal recorder
   fi
+}
 
-  ~/.local/scripts/waybar-signal recorder && notify "Finished recording ${file}"
-else
-  pkill -x --signal SIGINT wf-recorder
-  ~/.local/scripts/waybar-signal recorder
+if [ "$1" = "stop" ] || pgrep -x wf-recorder >/dev/null; then
+  stop_recording
+  exit 0
 fi
+
+mode="region"
+audio=""
+for arg in "$@"; do
+  case "$arg" in
+  region | output) mode="$arg" ;;
+  -a | --audio) audio="--audio" ;;
+  esac
+done
+
+target_path=$(xdg-user-dir VIDEOS)
+timestamp=$(date +'recording_%Y%m%d-%H%M%S')
+
+if [ "$mode" = "region" ]; then
+  notify "Select a region to record" -t 1500
+  area=$(swaymsg -t get_tree | jq -r '.. | select(.pid? and .visible?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | slurp)
+  [ -z "$area" ] && exit 0
+  geom_args="-g $area"
+else
+  output=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')
+  geom_args="-o $output"
+fi
+
+countdown
+(sleep 0.5 && ~/.local/scripts/waybar-signal recorder) &
+
+if [ -n "$audio" ]; then
+  file="$target_path/$timestamp.mp4"
+  # shellcheck disable=SC2086
+  wf-recorder --audio $geom_args --file="$file"
+else
+  file="$target_path/$timestamp.webm"
+  # shellcheck disable=SC2086
+  wf-recorder $geom_args -c libvpx --codec-param="qmin=0" --codec-param="qmax=25" --codec-param="crf=4" --codec-param="b:v=1M" --file="$file"
+fi
+
+~/.local/scripts/waybar-signal recorder
+notify "Finished recording ${file}"
