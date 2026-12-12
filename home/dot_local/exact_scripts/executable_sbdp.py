@@ -4,7 +4,6 @@ import json
 import os
 import re
 import sys
-from typing import Text
 
 TRANSLATIONS = {
     "Mod1": "Alt",
@@ -28,8 +27,8 @@ TRANSLATIONS = {
 }
 
 
-def replace_binding_from_map(binding: Text, dictionary: dict) -> Text:
-    def translate(word: Text, dictionary: dict):
+def replace_binding_from_map(binding: str, dictionary: dict) -> str:
+    def translate(word: str, dictionary: dict):
         try:
             return dictionary[word]
         except KeyError:
@@ -49,25 +48,23 @@ _DOCS_LINE_REGEX = (
 def get_docs(lines: list) -> list:
     symbol_dict = {
         match.group("variable"): match.group("value")
-        for match in map(
-            lambda line: re.match(
+        for match in (
+            re.match(
                 r"^set\s+(?P<variable>\$.+?)\s(?P<value>.+)?",
                 line,
-            ),
-            lines,
+            )
+            for line in lines
         )
         if match and match.group("variable")
     }
 
     configs: list = []
     for index, match in enumerate(
-        map(
-            lambda line: re.match(
-                _DOCS_LINE_REGEX,
-                line,
-            ),
-            lines,
+        re.match(
+            _DOCS_LINE_REGEX,
+            line,
         )
+        for line in lines
     ):
         if not match:
             continue
@@ -86,11 +83,11 @@ def get_docs(lines: list) -> list:
     return configs
 
 
-def read_file(path: str) -> list:
+def read_file(dir: str) -> list:
     try:
-        paths = glob.glob(path)
-    except Exception:
-        print("couldn't resolve glob:", path, file=sys.stderr)
+        paths = glob.glob(dir)
+    except Exception:  # noqa: BLE001
+        print("couldn't resolve glob:", dir, file=sys.stderr)
         paths = []
     lines: list[str] = []
     for path in paths:
