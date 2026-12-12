@@ -2,9 +2,13 @@ set $mode_recording " Record: [r]egion [o]utput (+Shift: 󰍮)"
 set $recorder $script_path/recorder
 
 mode --pango_markup $mode_recording {
+    ## Recording Mode // Record region // r ##
     $bindsym r mode "default", exec $recorder region
+    ## Recording Mode // Record region with audio // Shift+r ##
     $bindsym Shift+r mode "default", exec $recorder region -a
+    ## Recording Mode // Record output // o ##
     $bindsym o mode "default", exec $recorder output
+    ## Recording Mode // Record output with audio // Shift+o ##
     $bindsym Shift+o mode "default", exec $recorder output -a
 
     $bindsym Return mode "default"
@@ -12,5 +16,7 @@ mode --pango_markup $mode_recording {
     $bindsym $mod+Shift+r mode "default"
 }
 
+## Modes // Enter recording mode ##
 $bindsym $mod+Shift+r mode $mode_recording
+## Recording // Stop active recording ##
 $bindsym $mod+Escape exec $recorder stop

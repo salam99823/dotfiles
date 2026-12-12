@@ -1,6 +1,7 @@
 set $mode_resize "󰉸 Resize: [hjkl/arrows] size (+Shift: fast) | [+/-] gaps"
 
 mode --pango_markup $mode_resize {
+    ## Resize Mode // Resize container (10px) // hjkl / Arrows ##
     $bindsym $left resize shrink width 10px
     $bindsym $down resize grow height 10px
     $bindsym $up resize shrink height 10px
@@ -10,6 +11,7 @@ mode --pango_markup $mode_resize {
     $bindsym $up_alt resize shrink height 10px
     $bindsym $right_alt resize grow width 10px
 
+    ## Resize Mode // Resize container fast (50px) // Shift+hjkl / Arrows ##
     $bindsym Shift+$left resize shrink width 50px
     $bindsym Shift+$down resize grow height 50px
     $bindsym Shift+$up resize shrink height 50px
@@ -19,8 +21,11 @@ mode --pango_markup $mode_resize {
     $bindsym Shift+$up_alt resize shrink height 50px
     $bindsym Shift+$right_alt resize grow width 50px
 
+    ## Resize Mode // Decrease inner gaps // minus ##
     $bindsym minus gaps inner current minus 1px
+    ## Resize Mode // Increase inner gaps // plus ##
     $bindsym plus gaps inner current plus 1px
+    ## Resize Mode // Reset inner gaps (1px) // equal ##
     $bindsym equal gaps inner current set 1px
 
     $bindsym Return mode "default"
@@ -28,6 +33,7 @@ mode --pango_markup $mode_resize {
     $bindsym $mod+r mode "default"
 }
 
+## Modes // Enter resize mode ##
 $bindsym $mod+r mode $mode_resize
 gaps inner 1px
 gaps outer 1px

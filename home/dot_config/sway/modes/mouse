@@ -2,6 +2,7 @@ set $mode_mouse "󰍽 Mouse: [hjkl/arrows] move (+Shift: fast, +Ctrl: fine) | [s
 
 mode --pango_markup $mode_mouse {
     # Normal step (20px)
+    ## Mouse Mode // Move cursor (20px) // hjkl / Arrows ##
     $bindsym $left seat * cursor move -20 0
     $bindsym $down seat * cursor move 0 20
     $bindsym $up seat * cursor move 0 -20
@@ -12,6 +13,7 @@ mode --pango_markup $mode_mouse {
     $bindsym $right_alt seat * cursor move 20 0
 
     # Fast step (100px)
+    ## Mouse Mode // Move cursor fast (100px) // Shift+hjkl / Arrows ##
     $bindsym Shift+$left seat * cursor move -100 0
     $bindsym Shift+$down seat * cursor move 0 100
     $bindsym Shift+$up seat * cursor move 0 -100
@@ -22,6 +24,7 @@ mode --pango_markup $mode_mouse {
     $bindsym Shift+$right_alt seat * cursor move 100 0
 
     # Fine step (5px)
+    ## Mouse Mode // Move cursor fine (5px) // Ctrl+hjkl / Arrows ##
     $bindsym Ctrl+$left seat * cursor move -5 0
     $bindsym Ctrl+$down seat * cursor move 0 5
     $bindsym Ctrl+$up seat * cursor move 0 -5
@@ -32,15 +35,20 @@ mode --pango_markup $mode_mouse {
     $bindsym Ctrl+$right_alt seat * cursor move 5 0
 
     # Clicks (Left / Middle / Right)
+    ## Mouse Mode // Left click // s ##
     $bindsym s seat * cursor press button1
     $bindsym --release s seat * cursor release button1
+    ## Mouse Mode // Middle click // d ##
     $bindsym d seat * cursor press button2
     $bindsym --release d seat * cursor release button2
+    ## Mouse Mode // Right click // f ##
     $bindsym f seat * cursor press button3
     $bindsym --release f seat * cursor release button3
 
     # Non-blocking scroll
+    ## Mouse Mode // Scroll up // r ##
     $bindsym r seat * cursor press button4, exec sh -c 'sleep 0.05 && swaymsg seat * cursor release button4'
+    ## Mouse Mode // Scroll down // v ##
     $bindsym v seat * cursor press button5, exec sh -c 'sleep 0.05 && swaymsg seat * cursor release button5'
 
     $bindsym Return mode "default"
@@ -48,4 +56,5 @@ mode --pango_markup $mode_mouse {
     $bindsym $mod+Shift+m mode "default"
 }
 
+## Modes // Enter mouse mode ##
 $bindsym $mod+Shift+m mode $mode_mouse

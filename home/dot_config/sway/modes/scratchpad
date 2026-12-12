@@ -1,5 +1,7 @@
 # Move focused window to scratchpad
+## Scratchpad // Move window to scratchpad ##
 $bindsym $mod+bracketleft move scratchpad, exec $script_path/waybar-signal scratchpad
 
 # Cycle through scratchpad windows
+## Scratchpad // Cycle scratchpad windows ##
 $bindsym $mod+bracketright scratchpad show, exec $script_path/waybar-signal scratchpad

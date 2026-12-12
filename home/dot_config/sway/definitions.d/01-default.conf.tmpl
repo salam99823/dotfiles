@@ -26,6 +26,7 @@ set {
 # Script paths
   $script_path "$HOME/.local/scripts/"
   $wob_socket '/run/user/{{ .chezmoi.uid }}/wob.sock'
+  $vesktop_sock '/run/user/{{ .chezmoi.uid }}/vesktop.sock'
 
 # Terminal emulator
   $term alacritty

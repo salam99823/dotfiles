@@ -1,44 +1,85 @@
 # Basics
+## Applications // Open terminal ##
 $bindsym $mod+a exec $term
+## Applications // Launch Firefox ##
 $bindsym $mod+f exec firefox
+## Window // Kill focused window ##
 $bindsym $mod+Shift+q kill
+## Applications // Application launcher ##
 $bindsym $mod+d exec $menu
+## Applications // Clipboard history ##
 $bindsym $mod+Shift+p exec $clipboard
+## Help // Keybinding cheat-sheet ##
+$bindsym $mod+question exec ~/.local/scripts/sbdp.py ~/.config/sway/config | jq -r '.[] | "\(.category) | \(.action) -> \(.keybinding)"' | rofi -dmenu -i -p "Keybindings"
 
 floating_modifier $mod normal
 
 # Reload & UI
+## Sway // Reload configuration ##
 $bindsym $mod+Shift+c reload
+## Waybar // Toggle visibility ##
 $bindsym $mod+Shift+b exec pkill -x -SIGUSR1 waybar
+## Waybar // Reload bar ##
 $bindsym $alt_mod+Shift+b exec $reload_waybar
+## Wallpaper // Next wallpaper ##
 $bindsym $mod+w exec $apply_wallpaper next
+## Wallpaper // Previous wallpaper ##
 $bindsym $mod+Shift+w exec $apply_wallpaper prev
 
 # Media, Audio & Brightness
+## Audio // Volume up // XF86AudioRaiseVolume ##
 $bindsym --locked XF86AudioRaiseVolume exec $volume_up
+## Audio // Volume up (alt) ##
 $bindsym $mod+equal exec $volume_up
+## Audio // Volume down // XF86AudioLowerVolume ##
 $bindsym --locked XF86AudioLowerVolume exec $volume_down
+## Audio // Volume down (alt) ##
 $bindsym $mod+minus exec $volume_down
+## Audio // Toggle mute // XF86AudioMute ##
 $bindsym --locked XF86AudioMute exec $volume_mute
+## Audio // Toggle mute (alt) ##
 $bindsym $mod+plus exec $volume_mute
+## Audio // Toggle mic mute ##
 $bindsym XF86AudioMicMute exec $mic_mute
 
+## Brightness // Brightness up // XF86MonBrightnessUp ##
 $bindsym --locked XF86MonBrightnessUp exec $brightness_up
+## Brightness // Brightness up (alt) ##
 $bindsym $mod+0 exec $brightness_up
+## Brightness // Brightness down // XF86MonBrightnessDown ##
 $bindsym --locked XF86MonBrightnessDown exec $brightness_down
+## Brightness // Brightness down (alt) ##
 $bindsym $mod+9 exec $brightness_down
 
+## Media // Play / Pause // XF86AudioPlay ##
 $bindsym --locked XF86AudioPlay exec playerctl play-pause
+## Media // Next track ##
 $bindsym XF86AudioNext exec playerctl next
+## Media // Previous track ##
 $bindsym XF86AudioPrev exec playerctl previous
 $bindsym XF86Search exec $menu
+## Power // Power menu ##
 $bindsym XF86PowerOff mode $mode_shutdown
+## Input // Toggle touchpad ##
 $bindsym XF86TouchpadToggle input type:touchpad events toggle enabled disabled
 
+# Vesktop Push-to-Talk & Mute/Deafen
+## Vesktop // Push to Talk (hold) // $mod+grave ##
+$bindsym --no-repeat $mod+grave exec echo "run-shortcut pushToTalk:down" | socat - UNIX-CONNECT:$vesktop_sock
+$bindsym --release $mod+grave exec echo "run-shortcut pushToTalk:up" | socat - UNIX-CONNECT:$vesktop_sock
+## Vesktop // Toggle Mute ##
+$bindsym $mod+m exec echo "run-shortcut toggleMute" | socat - UNIX-CONNECT:$vesktop_sock
+## Vesktop // Toggle Deafen ##
+$bindsym $mod+Ctrl+m exec echo "run-shortcut toggleDeafen" | socat - UNIX-CONNECT:$vesktop_sock
+
 # Focus (Arrows + Vim)
+## Navigation // Focus left // $mod+Left / $mod+h ##
 $bindsym $mod+$left focus left
+## Navigation // Focus down // $mod+Down / $mod+j ##
 $bindsym $mod+$down focus down
+## Navigation // Focus up // $mod+Up / $mod+k ##
 $bindsym $mod+$up focus up
+## Navigation // Focus right // $mod+Right / $mod+l ##
 $bindsym $mod+$right focus right
 $bindsym $mod+$left_alt focus left
 $bindsym $mod+$down_alt focus down
@@ -46,9 +87,13 @@ $bindsym $mod+$up_alt focus up
 $bindsym $mod+$right_alt focus right
 
 # Move Window (Arrows + Vim)
+## Window // Move left // $mod+Shift+Left / $mod+Shift+h ##
 $bindsym $mod+Shift+$left move left
+## Window // Move down // $mod+Shift+Down / $mod+Shift+j ##
 $bindsym $mod+Shift+$down move down
+## Window // Move up // $mod+Shift+Up / $mod+Shift+k ##
 $bindsym $mod+Shift+$up move up
+## Window // Move right // $mod+Shift+Right / $mod+Shift+l ##
 $bindsym $mod+Shift+$right move right
 $bindsym $mod+Shift+$left_alt move left
 $bindsym $mod+Shift+$down_alt move down
@@ -56,18 +101,24 @@ $bindsym $mod+Shift+$up_alt move up
 $bindsym $mod+Shift+$right_alt move right
 
 # Move Workspace Across Outputs (Arrows + Vim)
+## Workspace // Move to output right // $mod+Alt+Right / $mod+Alt+l ##
 $bindsym $mod+Alt+$right move workspace to output right
+## Workspace // Move to output left // $mod+Alt+Left / $mod+Alt+h ##
 $bindsym $mod+Alt+$left move workspace to output left
+## Workspace // Move to output down // $mod+Alt+Down / $mod+Alt+j ##
 $bindsym $mod+Alt+$down move workspace to output down
+## Workspace // Move to output up // $mod+Alt+Up / $mod+Alt+k ##
 $bindsym $mod+Alt+$up move workspace to output up
 $bindsym $mod+Alt+$right_alt move workspace to output right
 $bindsym $mod+Alt+$left_alt move workspace to output left
 $bindsym $mod+Alt+$down_alt move workspace to output down
 $bindsym $mod+Alt+$up_alt move workspace to output up
 
+## Workspace // Switch to last workspace ##
 $bindsym $mod+Tab workspace back_and_forth
 
 # Workspaces
+## Workspace // Switch to workspace 1..5 // $mod+1..5 ##
 $bindsym $mod+1 workspace $ws1
 $bindsym $mod+2 workspace $ws2
 $bindsym $mod+3 workspace $ws3
@@ -76,26 +127,40 @@ $bindsym $mod+5 workspace $ws5
 
 set $focus_ws sh -c '[ "$focus_after_move" = "true" ] && swaymsg workspace "$@"' _
 
+## Workspace // Move window to workspace 1..5 // $mod+Shift+1..5 ##
 $bindsym $mod+Shift+1 move container to workspace $ws1, exec $focus_ws $ws1
 $bindsym $mod+Shift+2 move container to workspace $ws2, exec $focus_ws $ws2
 $bindsym $mod+Shift+3 move container to workspace $ws3, exec $focus_ws $ws3
 $bindsym $mod+Shift+4 move container to workspace $ws4, exec $focus_ws $ws4
 $bindsym $mod+Shift+5 move container to workspace $ws5, exec $focus_ws $ws5
 
+## Workspace // New workspace + launcher ##
 $bindsym $mod+Shift+d exec sh -c '$script_path/first-empty-workspace.py --switch && $menu'
+## Workspace // Switch to first empty workspace ##
 $bindsym $mod+n exec $script_path/first-empty-workspace.py --switch
+## Workspace // Move window to first empty workspace ##
 $bindsym $mod+Shift+n exec $script_path/first-empty-workspace.py --move
 
 # Layout
+## Layout // Split horizontal ##
 $bindsym $mod+b splith
+## Layout // Split vertical ##
 $bindsym $mod+v splitv
+## Layout // Stacking layout ##
 $bindsym $mod+s layout stacking
+## Layout // Tabbed layout ##
 $bindsym $mod+t layout tabbed
+## Layout // Toggle split layout ##
 $bindsym $mod+e layout toggle split
+## Window // Toggle fullscreen ##
 $bindsym $mod+Shift+f fullscreen
+## Window // Toggle floating ##
 $bindsym $mod+Shift+space floating toggle
+## Window // Toggle focus tiling/floating ##
 $bindsym $mod+space focus mode_toggle
+## Navigation // Focus parent container ##
 $bindsym $mod+p focus parent
+## System // Toggle idle inhibitor ##
 $bindsym $mod+Shift+i exec inhibit-idle interactive
 
 default_border pixel 1

@@ -2,24 +2,28 @@ set $mode_screenshot "󰄄 Shot: [o]utput [p]art [w]in [a]ctive [t]imer (+Ctrl: 
 
 mode --pango_markup $mode_screenshot {
     # Instant copy to clipboard
+    ## Screenshot Mode // Copy output / area / window / active // o / p / w / a ##
     $bindsym o mode "default", exec $cap_output
     $bindsym p mode "default", exec $cap_selection
     $bindsym w mode "default", exec $cap_window
     $bindsym a mode "default", exec $cap_active
 
     # Open in Swappy editor (+Ctrl)
+    ## Screenshot Mode // Edit in Swappy // Ctrl + o / p / w / a ##
     $bindsym Ctrl+o mode "default", exec $edit_output
     $bindsym Ctrl+p mode "default", exec $edit_selection
     $bindsym Ctrl+w mode "default", exec $edit_window
     $bindsym Ctrl+a mode "default", exec $grimshot save active - | $swappy
 
     # Upload to x0.at and copy link (+Shift)
+    ## Screenshot Mode // Upload to x0.at // Shift + o / p / w / a ##
     $bindsym Shift+o mode "default", exec $upload_output
     $bindsym Shift+p mode "default", exec $upload_selection
     $bindsym Shift+w mode "default", exec $upload_window
     $bindsym Shift+a mode "default", exec $grimshot save active - | $upload_pipe
 
     # Delayed region capture
+    ## Screenshot Mode // Delayed area capture (3s) // t ##
     $bindsym t mode "default", exec $delayed_selection
 
     # Return to default mode
@@ -28,4 +32,5 @@ mode --pango_markup $mode_screenshot {
     $bindsym Print mode "default"
 }
 
+## Modes // Enter screenshot mode ##
 $bindsym Print mode $mode_screenshot
