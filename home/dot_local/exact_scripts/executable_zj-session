@@ -139,11 +139,7 @@ session_name=$(to_session_name "$selected")
 layout="editor"
 
 if [[ -n "$ZELLIJ" ]]; then
-  if [[ "$session_name" == "$current_session" ]]; then
-    zellij action new-tab --cwd "$selected" --layout "$layout" --name "$short_name"
-  else
-    zellij action switch-session "$session_name" --cwd "$selected" --layout "$layout"
-  fi
+  zellij action new-tab --cwd "$selected" --layout "$layout" --name "$short_name"
 else
   cd "$selected" || exit 1
   if ! grep -Fxq "$session_name" <<<"$active_sessions" && ! grep -Fxq "$session_name" <<<"$exited_sessions"; then
