@@ -19,6 +19,13 @@ return {
           jdtls = {
             mason = false,
           },
+          ruff = {
+            init_options = {
+              settings = {
+                configurationPreference = "filesystemFirst",
+              },
+            },
+          },
         },
       })
     end,
