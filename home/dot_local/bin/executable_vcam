@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Human-readable launcher for desktop + corner webcam on /dev/video10."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import tomllib
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from vcam_media import MODPROBE_HINT, build_ffmpeg_cmd, build_wf_cmd, needs_ffmpeg
+
+PID_FILE = Path("/tmp/vcam.pid")
+LOG_FILE = Path("/tmp/vcam.log")
+CONFIG_FILE = Path.home() / ".config" / "vcam.toml"
+DEFAULTS = {
+    "output": "eDP-1",
+    "vcam_dev": "/dev/video10",
+    "cam_dev": "/dev/video0",
+    "corner": "br",
+    "margin": 20,
+    "no_cam": False,
+    "cam_width": 320,
+    "cam_style": "rect",
+    "mirror": "out",
+    "fps": 30,
+    "res": "720p",
+    "backend": "auto",
+    "capture": "wf",
+    "region": "",
+}
+
+
+def load_config() -> dict:
+    cfg = dict(DEFAULTS)
+    if CONFIG_FILE.is_file():
+        with CONFIG_FILE.open("rb") as fh:
+            cfg.update(tomllib.load(fh))
+    return cfg
+
+
+def notify(msg: str) -> None:
+    if shutil.which("notify-send"):
+        subprocess.run(["notify-send", "vcam", msg], check=False)
+
+
+def read_pgids() -> list[int]:
+    if not PID_FILE.is_file():
+        return []
+    alive = []
+    for tok in PID_FILE.read_text().split():
+        try:
+            pgid = int(tok)
+            os.killpg(pgid, 0)
+            alive.append(pgid)
+        except (ValueError, OSError):
+            pass
+    if not alive:
+        PID_FILE.unlink(missing_ok=True)
+    return alive
+
+
+def read_pgid() -> int | None:
+    alive = read_pgids()
+    return alive[0] if alive else None
+
+
+def stop_vcam() -> int:
+    pgids = read_pgids()
+    if not pgids:
+        print("vcam is not running")
+        return 0
+    for pgid in pgids:
+        try:
+            os.killpg(pgid, signal.SIGTERM)
+        except OSError:
+            pass
+    for _ in range(20):
+        if not read_pgids():
+            break
+        time.sleep(0.1)
+    else:
+        for pgid in read_pgids():
+            try:
+                os.killpg(pgid, signal.SIGKILL)
+            except OSError:
+                pass
+    PID_FILE.unlink(missing_ok=True)
+    notify("stopped")
+    print("vcam stopped")
+    return 0
+
+
+def start_vcam(cfg: dict, fg: bool) -> int:
+    if read_pgid() is not None:
+        print("vcam is already running")
+        return 0
+    if not Path(cfg["vcam_dev"]).exists():
+        print(f"Missing {cfg['vcam_dev']}. Load module with:\n  {MODPROBE_HINT}")
+        return 1
+    direct = not needs_ffmpeg(cfg)
+    log_fh = sys.stderr if fg else LOG_FILE.open("ab")
+    wf = None
+    if cfg["capture"] != "kmsgrab":
+        wf = subprocess.Popen(
+            build_wf_cmd(cfg, direct),
+            stdout=log_fh if direct else subprocess.PIPE,
+            stderr=log_fh,
+            start_new_session=True,
+        )
+    if direct:
+        proc = wf
+    else:
+        proc = subprocess.Popen(
+            build_ffmpeg_cmd(cfg),
+            stdin=None if wf is None else wf.stdout,
+            stderr=log_fh,
+            start_new_session=True,
+        )
+        if wf is not None and wf.stdout is not None:
+            wf.stdout.close()
+    pids = [p.pid for p in (wf, proc) if p is not None]
+    PID_FILE.write_text(" ".join(map(str, dict.fromkeys(pids))) + "\n")
+    pgid = pids[0]
+    notify(f"started ({cfg['res']}, {cfg['corner']}, mirror={cfg['mirror']})")
+    if not fg:
+        print(f"vcam started (pgid={pgid}, log={LOG_FILE})")
+        return 0
+    try:
+        return proc.wait()
+    except KeyboardInterrupt:
+        return stop_vcam()
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(
+        prog="vcam", description="Desktop + corner webcam virtual cam"
+    )
+    p.add_argument(
+        "action",
+        nargs="?",
+        default="toggle",
+        choices=["start", "up", "stop", "down", "restart", "toggle", "status"],
+    )
+    p.add_argument("-f", "--fg", action="store_true", help="run in foreground")
+    p.add_argument("--corner", choices=["tl", "tr", "bl", "br"])
+    p.add_argument("--margin", type=int)
+    p.add_argument("--no-cam", action="store_true", default=None)
+    p.add_argument("--cam-width", type=int)
+    p.add_argument("--cam-style", choices=["rect", "circle"])
+    p.add_argument("--mirror", choices=["out", "cam", "none"])
+    p.add_argument("--fps", type=int)
+    p.add_argument("--res", choices=["720p", "1080p"])
+    p.add_argument("--backend", choices=["cpu", "gpu", "auto"])
+    p.add_argument("--capture", choices=["wf", "kmsgrab"])
+    p.add_argument("--region", nargs="?", const="slurp")
+    return p.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    cfg = load_config()
+    for key in (
+        "corner",
+        "margin",
+        "no_cam",
+        "cam_width",
+        "cam_style",
+        "mirror",
+        "fps",
+        "res",
+        "backend",
+        "capture",
+        "region",
+    ):
+        val = getattr(args, key)
+        if val is not None:
+            cfg[key] = val
+    if cfg["region"] == "slurp":
+        cfg["region"] = subprocess.check_output(["slurp"], text=True).strip()
+    act = args.action
+    if act in ("stop", "down"):
+        return stop_vcam()
+    if act == "status":
+        pgid = read_pgid()
+        print(f"running (pgid={pgid})" if pgid else "stopped")
+        return 0
+    if act == "restart":
+        stop_vcam()
+        return start_vcam(cfg, args.fg)
+    if act == "toggle":
+        return stop_vcam() if read_pgid() is not None else start_vcam(cfg, args.fg)
+    return start_vcam(cfg, args.fg)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
